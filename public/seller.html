@@ -70,6 +70,7 @@
         <div><label>Quartier</label><input id="quartier" placeholder="Ex. Ngagara"></div>
         <div><label>Mot de passe</label><input id="password" type="password" autocomplete="new-password"></div>
       </div>
+      <label style="display:flex;gap:8px;align-items:flex-start;margin-top:16px;font-size:13px;line-height:1.45"><input type="checkbox" id="acceptContract" style="margin-top:3px"><span>J'ai lu et j'accepte le <a href="/contrat-vendeur.pdf" target="_blank" style="text-decoration:underline">contrat vendeur</a> (5 % de commission sur les ventes). Mon étal s'ouvre immédiatement.</span></label>
       <button class="btn" style="width:100%;margin-top:18px" id="doRegister">Envoyer ma demande</button>
       <p class="muted" id="regmsg" style="margin-top:12px"></p>
     </div>
@@ -141,7 +142,8 @@ document.querySelectorAll('.tab').forEach(function(t){
 });
 
 document.getElementById('doRegister').addEventListener('click',function(){
-  var body={
+  if(!document.getElementById('acceptContract').checked){var mm=document.getElementById('regmsg');mm.style.color='#8f2020';mm.textContent='Veuillez accepter le contrat vendeur pour ouvrir votre étal.';return;}
+  var body={contract:true,
     shopName:document.getElementById('shopName').value,
     email:document.getElementById('email').value,
     phone:document.getElementById('phone').value,
@@ -152,9 +154,8 @@ document.getElementById('doRegister').addEventListener('click',function(){
     var m=document.getElementById('regmsg');
     if(d.error){m.textContent=d.error;m.style.color='#8f2020';return;}
     m.style.color='#146b3f';
-    m.textContent=t('seller_ok');
-    document.querySelector('[data-tab="log"]').click();
-    document.getElementById('lemail').value=body.email;
+    m.textContent='Compte ouvert. Connexion...';
+    api('POST','/api/login',{email:body.email,password:body.password}).then(function(){location.reload();});
   });
 });
 
@@ -207,7 +208,6 @@ document.addEventListener('click',function(e){
 document.getElementById('doAdd').addEventListener('click',function(){
   var f=document.getElementById('pimg').files[0];
   var send=function(img){
-    var body={name:document.getElementById('pname').value,price:document.getElementById('pprice').value,
       cat:document.getElementById('pcat').value,desc:document.getElementById('pdesc').value,image:img};
     api('POST','/api/products',body).then(function(d){
       var m=document.getElementById('pmsg');
