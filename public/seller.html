@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d2b3e">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RAPID GROUP">
+<title>Espace vendeur — RAPID GROUP</title>
+<style>
+  :root{--ink:#101c26;--muted:#66798a;--line:#e3e8ee;--bg:#f7f8fa;--navy:#0d2b3e;--navy2:#12455f;--gold:#c9922f}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  h1,h2,h3{font-family:Georgia,serif;font-weight:600;margin:0}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header{background:#fff;border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:12px;flex-wrap:wrap}
+  .mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(145deg,var(--navy),var(--navy2));color:#fff;display:grid;place-items:center;font:700 13px Georgia,serif}
+  .logo{display:flex;gap:10px;align-items:center}.logo b{font-size:13.5px;letter-spacing:.05em;display:block}
+  .logo small{display:block;color:var(--muted);font-size:11px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:22px 0}
+  h2{font-size:22px;margin-bottom:6px}.sub{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  label{display:block;font-size:12px;font-weight:600;margin:12px 0 4px}
+  input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:14px}
+  .btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:600;font-size:14px;cursor:pointer}
+  .btn.gold{background:var(--gold);color:#2a1d05}
+  .btn.ghost{background:#fff;color:#2c3e4d;border:1px solid var(--line)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .tabs{display:flex;gap:8px;margin-bottom:16px}
+  .tab{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px}
+  .tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .badge{display:inline-block;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600}
+  .b-pending{background:#fdf3e2;color:#8a5a10}.b-active{background:#e6f5ec;color:#146b3f}.b-blocked{background:#fbe9e9;color:#8f2020}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+  .pill{font-size:11px;padding:3px 8px;border-radius:999px;background:#eef2f6;color:#33475b}
+  .muted{color:var(--muted);font-size:12.5px}
+  .gridp{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:14px}
+  .pcard{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .pcard img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#eef2f6}
+  .pcard .noimg{aspect-ratio:1/1;display:grid;place-items:center;background:#eef2f6;color:#a9bac7;font-size:12px}
+  .pc{padding:10px}
+  .pc b{font-size:13.5px}.pc div{font-size:16px;font-family:Georgia,serif;color:var(--navy)}
+  .del{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;margin-top:6px}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:26px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="/"><div class="mark">RG</div><div><b>RAPID GROUP</b><small>Espace vendeur</small></div></a>
+  <div><span id="langslot"></span> <span id="topright"></span></div>
+</div></header>
+
+<div class="wrap">
+  <div id="auth" class="panel" style="max-width:520px;margin:34px auto">
+    <div class="tabs"><button class="tab on" data-tab="reg">Ouvrir ma boutique</button><button class="tab" data-tab="log">Se connecter</button></div>
+
+    <div id="regbox">
+      <h2>Ouvrir ma boutique</h2>
+      <p class="sub">Inscription gratuite. Après vérification et règlement des frais d'ouverture, vous publiez vos produits et fixez vos prix librement.</p>
+      <label>Nom de la boutique</label><input id="shopName" placeholder="Ex. Épicerie Karibu">
+      <div class="row2">
+        <div><label>Email</label><input id="email" type="email" autocomplete="email"></div>
+        <div><label>Téléphone / WhatsApp</label><input id="phone" inputmode="tel"></div>
+      </div>
+      <div class="row2">
+        <div><label>Quartier</label><input id="quartier" placeholder="Ex. Ngagara"></div>
+        <div><label>Mot de passe</label><input id="password" type="password" autocomplete="new-password"></div>
+      </div>
+      <button class="btn" style="width:100%;margin-top:18px" id="doRegister">Envoyer ma demande</button>
+      <p class="muted" id="regmsg" style="margin-top:12px"></p>
+    </div>
+
+    <div id="logbox" style="display:none">
+      <h2>Se connecter</h2>
+      <p class="sub">Votre email et votre mot de passe.</p>
+      <label>Email</label><input id="lemail" type="email" autocomplete="email">
+      <label>Mot de passe</label><input id="lpassword" type="password" autocomplete="current-password">
+      <button class="btn" style="width:100%;margin-top:18px" id="doLogin">Connexion</button>
+      <p class="muted" id="logmsg" style="margin-top:12px"></p>
+    </div>
+  </div>
+
+  <div id="dash" style="display:none">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+        <div><h2 id="dshop" style="margin-bottom:4px"></h2><div class="muted" id="dmail"></div></div>
+        <div><span class="badge" id="dstatus"></span></div>
+      </div>
+      <p class="sub" id="dnote" style="margin-top:12px"></p>
+    </div>
+
+    <div class="panel" id="addbox">
+      <h2>Ajouter un produit</h2>
+      <p class="sub">Nom, prix en BIF, photo. Vous pouvez modifier ou retirer vos produits à tout moment.</p>
+      <div class="row2">
+        <div><label>Nom du produit</label><input id="pname" placeholder="Ex. Riz blanc 25 kg"></div>
+        <div><label>Prix (BIF)</label><input id="pprice" inputmode="numeric" placeholder="175000"></div>
+      </div>
+      <div class="row2">
+        <div><label>Catégorie</label><input id="pcat" placeholder="Vivres, Hygiène, Boissons..."></div>
+        <div><label>Photo (JPG/PNG, 1,5 Mo max)</label><input id="pimg" type="file" accept="image/*"></div>
+      </div>
+      <label>Description courte</label><input id="pdesc" placeholder="Sac de 25 kg">
+      <button class="btn gold" style="margin-top:16px" id="doAdd">Publier le produit</button>
+      <span class="muted" id="pmsg" style="margin-left:12px"></span>
+      <div class="gridp" id="myproducts"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Mes commandes</h2>
+      <p class="sub">Le client vous paie à la livraison. Vous reversez ensuite 5 % du montant des produits à RAPID GROUP.</p>
+      <div id="myorders"></div>
+    </div>
+  </div>
+
+  <footer>RAPID GROUP SURL · B.P. 6320 Poste Kinindo, Bujumbura · +257 62 200 010</footer>
+</div>
+
+<script src="/i18n.js"></script>
+<script>
+var ME=null;
+var fmt=function(n){return n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ')+' BIF';};
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function api(method,url,body){
+  return fetch(url,{method:method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined})
+    .then(function(r){return r.json().then(function(d){d.__status=r.status;return d;});});
+}
+
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
+    t.classList.add('on');
+    var reg=t.getAttribute('data-tab')==='reg';
+    document.getElementById('regbox').style.display=reg?'block':'none';
+    document.getElementById('logbox').style.display=reg?'none':'block';
+  });
+});
+
+document.getElementById('doRegister').addEventListener('click',function(){
+  var body={
+    shopName:document.getElementById('shopName').value,
+    email:document.getElementById('email').value,
+    phone:document.getElementById('phone').value,
+    quartier:document.getElementById('quartier').value,
+    password:document.getElementById('password').value
+  };
+  api('POST','/api/register',body).then(function(d){
+    var m=document.getElementById('regmsg');
+    if(d.error){m.textContent=d.error;m.style.color='#8f2020';return;}
+    m.style.color='#146b3f';
+    m.textContent=t('seller_ok');
+    document.querySelector('[data-tab="log"]').click();
+    document.getElementById('lemail').value=body.email;
+  });
+});
+
+document.getElementById('doLogin').addEventListener('click',function(){
+  api('POST','/api/login',{email:document.getElementById('lemail').value,password:document.getElementById('lpassword').value})
+    .then(function(d){
+      if(d.error){document.getElementById('logmsg').textContent=d.error;return;}
+      ME=d.user;showDash();
+    });
+});
+
+function logout(){
+  api('POST','/api/logout',{}).then(function(){ME=null;document.getElementById('dash').style.display='none';document.getElementById('auth').style.display='block';document.getElementById('topright').innerHTML='';});
+}
+
+function showDash(){
+  document.getElementById('auth').style.display='none';
+  document.getElementById('dash').style.display='block';
+  document.getElementById('topright').innerHTML='<button class="btn ghost" onclick="logout()">Déconnexion</button>';
+  document.getElementById('dshop').textContent=ME.shopName;
+  document.getElementById('dmail').textContent=ME.email+' · '+(ME.phone||'');
+  var b=document.getElementById('dstatus');
+  b.className='badge '+(ME.status==='active'?'b-active':ME.status==='blocked'?'b-blocked':'b-pending');
+  b.textContent=ME.status==='active'?'Boutique active':ME.status==='blocked'?'Suspendue':'En attente d\'activation';
+  var note=document.getElementById('dnote');
+  var addbox=document.getElementById('addbox');
+  if(ME.status==='active'){note.textContent='Vous pouvez publier vos produits et fixer vos prix.';addbox.style.display='block';}
+  else if(ME.status==='pending'){note.textContent='Votre demande est enregistrée. RAPID GROUP vous contacte sur WhatsApp pour la vérification et le règlement des frais d\'ouverture; votre boutique sera activée juste après.';addbox.style.display='none';}
+  else {note.textContent='Votre boutique est suspendue. Contactez RAPID GROUP au +257 62 200 010.';addbox.style.display='none';}
+  loadProducts();loadOrders();
+}
+
+function loadProducts(){
+  api('GET','/api/my/products').then(function(d){
+    if(!d.products)return;
+    document.getElementById('myproducts').innerHTML=d.products.map(function(p){
+      var media=p.img?'<img src="'+p.img+'" alt="">':'<div class="noimg">Sans photo</div>';
+      return '<div class="pcard">'+media+'<div class="pc"><b>'+esc(p.name)+'</b><div>'+fmt(p.price)+'</div><span class="pill">'+(p.active?'En ligne':'Retiré')+'</span><br><button class="del" data-del="'+p.id+'">Retirer</button></div></div>';
+    }).join('')||'<p class="muted">Aucun produit publié.</p>';
+  });
+}
+
+document.addEventListener('click',function(e){
+  var d=e.target.closest('[data-del]');
+  if(d){ if(!confirm('Retirer ce produit ?'))return;
+    api('DELETE','/api/products/'+d.getAttribute('data-del')).then(loadProducts);
+  }
+});
+
+document.getElementById('doAdd').addEventListener('click',function(){
+  var f=document.getElementById('pimg').files[0];
+  var send=function(img){
+    var body={name:document.getElementById('pname').value,price:document.getElementById('pprice').value,
+      cat:document.getElementById('pcat').value,desc:document.getElementById('pdesc').value,image:img};
+    api('POST','/api/products',body).then(function(d){
+      var m=document.getElementById('pmsg');
+      if(d.error){m.textContent=d.error;m.style.color='#8f2020';return;}
+      m.textContent='Produit publié.';m.style.color='#146b3f';
+      document.getElementById('pname').value='';document.getElementById('pprice').value='';document.getElementById('pdesc').value='';document.getElementById('pimg').value='';
+      loadProducts();
+    });
+  };
+  if(f&&f.size>1500000){document.getElementById('pmsg').textContent='Photo trop lourde (1,5 Mo max).';return;}
+  if(!f){send(null);return;}
+  var r=new FileReader();
+  r.onload=function(){send(r.result);};
+  r.readAsDataURL(f);
+});
+
+function loadOrders(){
+  api('GET','/api/my/orders').then(function(d){
+    if(!d.orders)return;
+    if(!d.orders.length){document.getElementById('myorders').innerHTML='<p class="muted">Aucune commande.</p>';return;}
+    document.getElementById('myorders').innerHTML='<table><thead><tr><th>Commande</th><th>Client</th><th>Articles</th><th>Montant</th><th>5 %</th><th>Statut</th><th></th></tr></thead><tbody>'+
+      d.orders.map(function(o){
+        var it=o.items.map(function(i){return i.qty+' × '+esc(i.name);}).join('<br>');
+        var st=o.status==='delivered'?'Livrée':o.status==='cancelled'?'Annulée':'Nouvelle';
+        return '<tr><td>'+o.id+'</td><td>'+esc(o.buyer.name)+'<br><span class="muted">'+esc(o.buyer.phone)+'</span></td><td>'+it+'</td><td>'+fmt(o.mySub)+'</td><td>'+fmt(o.commissionDue)+'</td><td>'+st+'</td>'+
+          '<td>'+(o.status==='new'?'<button class="del" data-ok="'+o.id+'">Marquer livrée</button>':'')+'</td></tr>';
+      }).join('')+'</tbody></table>';
+  });
+}
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-ok]');
+  if(b){api('POST','/api/orders/'+b.getAttribute('data-ok')+'/status',{status:'delivered'}).then(loadOrders);}
+});
+
+api('GET','/api/me').then(function(d){ if(d.user){ME=d.user;showDash();} });
+</script>
+<script>
+document.getElementById('langslot').appendChild(rgLangSelect());
+var MAP={'Ouvrir ma boutique':'seller_title','Se connecter':'seller_login','Nom de la boutique':'seller_shop',
+'Téléphone / WhatsApp':'phone','Quartier':'seller_quartier','Mot de passe':'seller_pass','Email':'Email',
+'Envoyer ma demande':'seller_send','Connexion':'seller_login','Ajouter un produit':'dash_products',
+'Nom du produit':'pname','Prix (BIF)':'pprice','Catégorie':'pcat','Description courte':'pdesc',
+'Publier le produit':'publish','Mes commandes':'dash_orders','Retirer':'remove'};
+function walk(){document.querySelectorAll('h1,h2,h3,button,label,.tab,.sub').forEach(function(el){
+  if(el.children.length) return; var k=el.textContent.trim(); if(MAP[k]) el.textContent=t(k);
+});}
+walk();
+new MutationObserver(walk).observe(document.body,{childList:true,subtree:true,characterData:true});
+document.documentElement.lang=rgLang();
+</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
+</body>
+</html>
