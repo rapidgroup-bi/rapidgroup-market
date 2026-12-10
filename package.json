@@ -1,0 +1,13 @@
+{
+  "name": "rapid-group-market",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Marche en ligne RAPID GROUP - vendeurs, produits, commandes, commission 5%",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
