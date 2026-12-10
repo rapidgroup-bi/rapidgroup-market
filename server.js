@@ -149,11 +149,12 @@ const server = http.createServer(async (req, res) => {
         if (phone.replace(/\D/g, '').length < 8) return json(res, 400, { error: 'Numéro de téléphone invalide.' });
         if (shopName.length < 2) return json(res, 400, { error: 'Indiquez le nom de votre boutique.' });
         if (password.length < 6) return json(res, 400, { error: 'Mot de passe : 6 caractères minimum.' });
+        if (b.contract !== true) return json(res, 400, { error: 'Veuillez accepter le contrat vendeur.' });
         if (db.users.some(u => u.email === email)) return json(res, 400, { error: 'Cet email est déjà inscrit.' });
         const salt = crypto.randomBytes(16).toString('hex');
         const user = {
           id: uid(), email, phone, salt, pass: hashed(password, salt),
-          role: 'seller', status: 'pending', shopName,
+          role: 'seller', status: b.contract === true ? 'active' : 'pending', shopName, contractAccepted: b.contract === true,
           quartier: String(b.quartier || '').trim(), accessPaid: false, createdAt: Date.now()
         };
         db.users.push(user); save();
