@@ -1,30 +1,33 @@
-/* Service worker RAPID GROUP — cache de l'interface, réseau pour les données */
-const CACHE = 'rg-v1';
-const SHELL = ['/', '/index.html', '/seller.html', '/admin.html', '/i18n.js', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
-
-self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
-});
-
+/* Service worker RAPID GROUP - reseau d'abord pour les pages, cache pour le reste */
+const CACHE = 'rg-v3';
+self.addEventListener('install', function (e) { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
     return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
-
 self.addEventListener('fetch', function (e) {
-  const url = new URL(e.request.url);
-  if (e.request.method !== 'GET') return;
-  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/uploads/')) {
-    return; /* toujours le réseau pour les données */
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/uploads/')) return;
+  if (req.mode === 'navigate') {
+    e.respondWith(
+      fetch(req).then(function (res) {
+        const copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        return res;
+      }).catch(function () { return caches.match(req).then(function (r) { return r || caches.match('/index.html'); }); })
+    );
+    return;
   }
   e.respondWith(
-    caches.match(e.request).then(function (hit) {
-      return hit || fetch(e.request).then(function (res) {
+    caches.match(req).then(function (hit) {
+      return hit || fetch(req).then(function (res) {
         const copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+        caches.open(CACHE).then(function (c) { c.put(req, copy); });
         return res;
-      }).catch(function () { return caches.match('/index.html'); });
+      });
     })
   );
 });
