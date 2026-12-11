@@ -185,6 +185,18 @@ const server = http.createServer(async (req, res) => {
         return json(res, 200, { user: me ? publicUser(me) : null });
       }
 
+      if (p === '/api/password' && req.method === 'POST') {
+        if (!me) return json(res, 401, { error: 'Connexion requise.' });
+        const b = await readBody(req);
+        const cur = String(b.current || '');
+        const nw = String(b.next || '');
+        if (hashed(cur, me.salt) !== me.pass) return json(res, 400, { error: 'Mot de passe actuel incorrect.' });
+        if (nw.length < 8) return json(res, 400, { error: 'Nouveau mot de passe : 8 caracteres minimum.' });
+        const s2 = crypto.randomBytes(16).toString('hex');
+        me.salt = s2; me.pass = hashed(nw, s2); save();
+        return json(res, 200, { ok: true });
+      }
+
       if (p === '/api/shop' && req.method === 'GET') {
         const sellers = db.users.filter(u => u.role === 'seller' && u.status === 'active');
         const shops = sellers.map(s => ({
