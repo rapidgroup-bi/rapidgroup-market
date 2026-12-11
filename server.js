@@ -1,4 +1,4 @@
-/* RAPID GROUP â marchÃ© en ligne. Node 18+, aucune dÃ©pendance externe. */
+/* RAPID GROUP — marché en ligne. Node 18+, aucune dépendance externe. */
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -25,10 +25,6 @@ const hashed = (pw, salt) => crypto.scryptSync(pw, salt, 64).toString('hex');
 const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || 'admin@rapidgroup.bi').toLowerCase();
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '@Muhimpundu2013';
 (function bootstrapAdmin() {
-  if (process.env.ADMIN_PASSWORD) {
-    const ex = db.users.find(u => u.email === ADMIN_EMAIL);
-    if (ex) { const s = crypto.randomBytes(16).toString('hex'); ex.salt = s; ex.pass = hashed(ADMIN_PASSWORD, s); save(); return; }
-  }
   if (db.users.some(u => u.email === ADMIN_EMAIL)) return;
   const salt = crypto.randomBytes(16).toString('hex');
   db.users.push({
@@ -45,7 +41,7 @@ const ZONES = [
   { label: 'Ntahangwa (Ngagara, Kinama, Kamenge)', fee: 3500 },
   { label: 'Kanyosha, Musaga, Kabezi', fee: 5000 },
   { label: 'Autre province', fee: 8000 },
-  { label: 'Autre pays â livraison Ã  convenir', fee: 0 }
+  { label: 'Autre pays — livraison à convenir', fee: 0 }
 ];
 const FREE_FROM = 100000;
 const COMMISSION = 0.05;
@@ -150,11 +146,11 @@ const server = http.createServer(async (req, res) => {
         const shopName = String(b.shopName || '').trim();
         const password = String(b.password || '');
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json(res, 400, { error: 'Email invalide.' });
-        if (phone.replace(/\D/g, '').length < 8) return json(res, 400, { error: 'NumÃ©ro de tÃ©lÃ©phone invalide.' });
+        if (phone.replace(/\D/g, '').length < 8) return json(res, 400, { error: 'Numéro de téléphone invalide.' });
         if (shopName.length < 2) return json(res, 400, { error: 'Indiquez le nom de votre boutique.' });
-        if (password.length < 6) return json(res, 400, { error: 'Mot de passe : 6 caractÃ¨res minimum.' });
+        if (password.length < 6) return json(res, 400, { error: 'Mot de passe : 6 caractères minimum.' });
         if (b.contract !== true) return json(res, 400, { error: 'Veuillez accepter le contrat vendeur.' });
-        if (db.users.some(u => u.email === email)) return json(res, 400, { error: 'Cet email est dÃ©jÃ  inscrit.' });
+        if (db.users.some(u => u.email === email)) return json(res, 400, { error: 'Cet email est déjà inscrit.' });
         const salt = crypto.randomBytes(16).toString('hex');
         const user = {
           id: uid(), email, phone, salt, pass: hashed(password, salt),
@@ -208,7 +204,7 @@ const server = http.createServer(async (req, res) => {
         if (!Array.isArray(b.items) || !b.items.length) return json(res, 400, { error: 'Panier vide.' });
         const buyer = b.buyer || {};
         if (!String(buyer.name || '').trim() || !String(buyer.phone || '').trim()) {
-          return json(res, 400, { error: 'Nom et tÃ©lÃ©phone obligatoires.' });
+          return json(res, 400, { error: 'Nom et téléphone obligatoires.' });
         }
         const t = orderTotals(b.items, b.zone);
         if (!t.lines.length) return json(res, 400, { error: 'Produits indisponibles.' });
@@ -283,7 +279,7 @@ const server = http.createServer(async (req, res) => {
         const o = db.orders.find(x => x.id === mStatus[1]);
         if (!o) return json(res, 404, { error: 'Commande introuvable.' });
         const allowed = me.role === 'admin' || o.items.some(i => i.sellerId === me.id);
-        if (!allowed) return json(res, 403, { error: 'Non autorisÃ©.' });
+        if (!allowed) return json(res, 403, { error: 'Non autorisé.' });
         const b = await readBody(req);
         const st = String(b.status || '');
         if (['new', 'delivered', 'cancelled'].indexOf(st) === -1) return json(res, 400, { error: 'Statut invalide.' });
@@ -293,7 +289,7 @@ const server = http.createServer(async (req, res) => {
 
       /* ----- admin ----- */
       if (p.startsWith('/api/admin/')) {
-        if (!me || me.role !== 'admin') return json(res, 401, { error: 'AccÃ¨s administrateur requis.' });
+        if (!me || me.role !== 'admin') return json(res, 401, { error: 'Accès administrateur requis.' });
 
         if (p === '/api/admin/sellers' && req.method === 'GET') {
           const sellers = db.users.filter(u => u.role === 'seller').map(u => {
@@ -356,13 +352,13 @@ const server = http.createServer(async (req, res) => {
     /* ---------- static ---------- */
     return serveStatic(res, p);
   } catch (err) {
-    const msg = err && err.message === 'too_large' ? 'RequÃªte trop lourde.' : 'Erreur serveur.';
+    const msg = err && err.message === 'too_large' ? 'Requête trop lourde.' : 'Erreur serveur.';
     return json(res, 500, { error: msg });
   }
 });
 
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => {
-  console.log('RAPID GROUP market â http://localhost:' + PORT);
-  console.log('Admin : ' + ADMIN_EMAIL + ' (mot de passe dÃ©fini par ADMIN_PASSWORD)');
+  console.log('RAPID GROUP market — http://localhost:' + PORT);
+  console.log('Admin : ' + ADMIN_EMAIL + ' (mot de passe défini par ADMIN_PASSWORD)');
 });
