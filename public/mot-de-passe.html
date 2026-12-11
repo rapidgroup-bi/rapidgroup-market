@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAPID GROUP - Changer le mot de passe</title>
+<style>
+  :root{--ink:#101c26;--muted:#66798a;--line:#e3e8ee;--bg:#f7f8fa;--navy:#0d2b3e;--gold:#c9922f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:460px;margin:0 auto;padding:28px 20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px}
+  h1{font-family:Georgia,serif;font-size:22px;margin:0 0 6px}
+  p.sub{color:var(--muted);margin:0 0 20px;font-size:14px}
+  label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
+  input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff}
+  input:focus{outline:2px solid #cfe0ee;border-color:#9dc0dd}
+  button{margin-top:20px;width:100%;padding:12px;border:0;border-radius:8px;background:var(--navy);color:#fff;font-size:15px;font-weight:600}
+  .msg{margin-top:14px;padding:10px 12px;border-radius:8px;font-size:14px;display:none}
+  .err{background:#fdeaea;color:#8d1f1f;display:block}
+  .ok{background:#e9f7ee;color:#186b38;display:block}
+  .back{display:block;margin-top:18px;color:var(--muted);font-size:14px;text-align:center}
+  a{color:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>Changer le mot de passe</h1>
+    <p class="sub" id="who">Badilisha neno la siri la akaunti yako.</p>
+    <form id="f">
+      <label>Mot de passe actuel</label>
+      <input type="password" id="cur" autocomplete="current-password" required>
+      <label>Nouveau mot de passe (8 caracteres minimum)</label>
+      <input type="password" id="nw" autocomplete="new-password" required>
+      <label>Repeter le nouveau mot de passe</label>
+      <input type="password" id="nw2" autocomplete="new-password" required>
+      <button type="submit">Enregistrer</button>
+      <div class="msg" id="m"></div>
+    </form>
+    <a class="back" href="/">Retour a la boutique</a>
+  </div>
+</div>
+<script>
+var m = document.getElementById('m');
+function show(t, cls){ m.textContent = t; m.className = 'msg ' + cls; }
+fetch('/api/me').then(function(r){return r.json();}).then(function(d){
+  if (!d.user) { show('Vous devez etre connecte.', 'err'); document.getElementById('f').style.display='none'; return; }
+  document.getElementById('who').textContent = d.user.email;
+});
+document.getElementById('f').addEventListener('submit', function(e){
+  e.preventDefault();
+  var cur = document.getElementById('cur').value;
+  var nw = document.getElementById('nw').value;
+  var nw2 = document.getElementById('nw2').value;
+  if (nw !== nw2) { show('Les deux nouveaux mots de passe ne correspondent pas.', 'err'); return; }
+  fetch('/api/password', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ current: cur, next: nw }) })
+  .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
+  .then(function(x){
+    if (x.ok) { show('Mot de passe modifie.', 'ok'); document.getElementById('f').reset(); }
+    else show(x.d.error || 'Erreur.', 'err');
+  })
+  .catch(function(){ show('Erreur reseau. Reessayez.', 'err'); });
+});
+</script>
+</body>
+</html>
