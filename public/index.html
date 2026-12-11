@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="RAPID GROUP">
-<title>RAPID GROUP — Marché en ligne à Bujumbura</title>
+<title>RAPID GROUP â MarchÃ© en ligne Ã  Bujumbura</title>
 <style>
   :root{--ink:#101c26;--muted:#66798a;--line:#e3e8ee;--bg:#f7f8fa;--navy:#0d2b3e;--navy2:#12455f;--gold:#c9922f;--goldl:#f3e2c4}
   *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
@@ -61,19 +61,19 @@
 </head>
 <body>
 <header><div class="wrap bar">
-  <a class="logo" href="/"><div class="mark">RG</div><div><b>RAPID GROUP</b><small>Marché en ligne · Bujumbura</small></div></a>
+  <a class="logo" href="/"><div class="mark">RG</div><div><b>RAPID GROUP</b><small>MarchÃ© en ligne Â· Bujumbura</small></div></a>
   <nav><a href="#produits" id="nav1">Produits</a><a href="/seller.html" id="nav2">Vendre</a><a href="#contact" id="nav3">Contact</a><span id="langslot" style="display:inline-block;margin-left:8px"></span></nav>
 </div></header>
 
 <div class="hero"><div class="wrap">
-  <h1>Le marché de Bujumbura, livré chez vous.</h1>
-  <p>Des boutiques vérifiées, des prix en francs burundais, paiement à la livraison.</p>
+  <h1>Le marchÃ© de Bujumbura, livrÃ© chez vous.</h1>
+  <p>Des boutiques vÃ©rifiÃ©es, des prix en francs burundais, paiement Ã  la livraison.</p>
 </div></div>
 
 <div class="wrap layout" style="padding-top:30px">
   <section id="produits">
     <h2>Boutiques</h2>
-    <p class="sub">Choisissez une boutique ou parcourez tout le marché.</p>
+    <p class="sub">Choisissez une boutique ou parcourez tout le marchÃ©.</p>
     <div class="shops" id="shops"></div>
     <div style="margin:18px 0 14px"><input id="search" placeholder="Rechercher un produit ou une boutique..."></div>
     <div class="grid" id="grid"></div>
@@ -86,14 +86,14 @@
       <div id="cart" style="margin-top:10px"></div>
       <div class="tot">
         <div><span>Sous-total</span><b id="sub">0 BIF</b></div>
-        <div><span>Livraison</span><b id="fv">—</b></div>
+        <div><span>Livraison</span><b id="fv">â</b></div>
         <div class="g"><span>Total</span><b id="total">0 BIF</b></div>
       </div>
       <label for="zone">Quartier</label>
       <select id="zone"></select>
       <label for="name">Nom complet</label><input id="name" autocomplete="name">
-      <label for="phone">Téléphone</label><input id="phone" inputmode="tel" autocomplete="tel">
-      <label for="addr">Adresse / repère</label><input id="addr">
+      <label for="phone">TÃ©lÃ©phone</label><input id="phone" inputmode="tel" autocomplete="tel">
+      <label for="addr">Adresse / repÃ¨re</label><input id="addr">
       <label for="note">Note (facultatif)</label><textarea id="note"></textarea>
       <button class="cta" id="send">Commander sur WhatsApp</button>
     </div>
@@ -101,8 +101,8 @@
 </div>
 
 <footer id="contact"><div class="wrap">
-  <b>RAPID GROUP SURL</b> · B.P. 6320 Poste Kinindo, Bujumbura · +257 62 200 010 · hakizimana62@gmail.com<br>
-  <span style="color:#93aab9">RC 2346519 · NIF 4001403122 · Paiement à la livraison</span>
+  <b>RAPID GROUP SURL</b> Â· B.P. 6320 Poste Kinindo, Bujumbura Â· +257 62 200 010 Â· hakizimana62@gmail.com<br>
+  <span style="color:#93aab9">RC 23459/19 Â· NIF 4001403122 Â· Paiement Ã  la livraison</span>
 </div></footer>
 
 <script src="/i18n.js"></script>
@@ -112,7 +112,7 @@ var fmt=function(n){return n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' 
 
 fetch('/api/zones').then(function(r){return r.json();}).then(function(d){
   ZONES=d.zones;FREE=d.freeFrom;
-  document.getElementById('zone').innerHTML=ZONES.map(function(z){return '<option>'+z.label+' — '+fmt(z.fee)+'</option>';}).join('');
+  document.getElementById('zone').innerHTML=ZONES.map(function(z){return '<option>'+z.label+' â '+fmt(z.fee)+'</option>';}).join('');
   render();
 });
 
@@ -124,9 +124,9 @@ try{CART=JSON.parse(localStorage.getItem('rg_cart')||'{}');}catch(e){CART={};}
 function saveCart(){localStorage.setItem('rg_cart',JSON.stringify(CART));}
 
 function renderShops(){
-  var h='<button class="shop'+(SHOPF?'':' on')+'" data-shop=""><div class="av">∞</div><div><b>Tout le marché</b><span>'+SHOP.products.length+' produits</span></div></button>';
+  var h='<button class="shop'+(SHOPF?'':' on')+'" data-shop=""><div class="av">â</div><div><b>Tout le marchÃ©</b><span>'+SHOP.products.length+' produits</span></div></button>';
   h+=SHOP.shops.map(function(s){
-    return '<button class="shop'+(SHOPF===s.name?' on':'')+'" data-shop="'+esc(s.name)+'"><div class="av">'+esc(s.name.charAt(0))+'</div><div><b>'+esc(s.name)+'</b><span>'+s.count+' produits · '+esc(s.quartier||'Bujumbura')+'</span></div></button>';
+    return '<button class="shop'+(SHOPF===s.name?' on':'')+'" data-shop="'+esc(s.name)+'"><div class="av">'+esc(s.name.charAt(0))+'</div><div><b>'+esc(s.name)+'</b><span>'+s.count+' produits Â· '+esc(s.quartier||'Bujumbura')+'</span></div></button>';
   }).join('');
   document.getElementById('shops').innerHTML=h;
 }
@@ -149,14 +149,14 @@ function renderCart(){
   var ids=Object.keys(CART).filter(function(k){return CART[k]>0;});
   document.getElementById('cart').innerHTML=ids.length?ids.map(function(id){
     var p=SHOP.products.filter(function(x){return x.id===id;})[0];if(!p)return '';
-    return '<div class="line"><span>'+CART[id]+' × '+esc(p.name)+'<br><small class="muted">'+esc(p.seller)+'</small></span><b>'+fmt(p.price*CART[id])+'</b></div>';
+    return '<div class="line"><span>'+CART[id]+' Ã '+esc(p.name)+'<br><small class="muted">'+esc(p.seller)+'</small></span><b>'+fmt(p.price*CART[id])+'</b></div>';
   }).join(''):'<p class="muted">'+t('empty')+'</p>';
   var sub=0;
   ids.forEach(function(id){var p=SHOP.products.filter(function(x){return x.id===id;})[0];if(p)sub+=p.price*CART[id];});
   var zi=document.getElementById('zone').selectedIndex||0;
   var fee=sub===0?0:(sub>=FREE?0:(ZONES[zi]?ZONES[zi].fee:0));
   document.getElementById('sub').textContent=fmt(sub);
-  document.getElementById('fv').textContent=sub===0?'—':(fee===0?t('free'):fmt(fee));
+  document.getElementById('fv').textContent=sub===0?'â':(fee===0?t('free'):fmt(fee));
   document.getElementById('total').textContent=fmt(sub+fee);
   return{sub:sub,fee:fee,ids:ids};
 }
@@ -182,10 +182,10 @@ document.getElementById('send').addEventListener('click',function(){
   })}).then(function(r){return r.json();}).then(function(d){
     if(d.error){alert(d.error);return;}
     var o=d.order;
-    var lines=o.items.map(function(i){return '• '+i.qty+' × '+i.name+' : '+fmt(i.line);}).join('\n');
-    var msg='Bonjour RAPID GROUP, commande '+o.id+'\n\n'+lines+'\n\nProduits (à payer au vendeur) : '+fmt(o.sub)+
+    var lines=o.items.map(function(i){return 'â¢ '+i.qty+' Ã '+i.name+' : '+fmt(i.line);}).join('\n');
+    var msg='Bonjour RAPID GROUP, commande '+o.id+'\n\n'+lines+'\n\nProduits (Ã  payer au vendeur) : '+fmt(o.sub)+
       '\nLivraison ('+o.zone+') : '+(o.delivery?fmt(o.delivery):'offerte')+'\nTOTAL : '+fmt(o.total)+
-      '\n\nNom : '+o.buyer.name+'\nTéléphone : '+o.buyer.phone+'\nAdresse : '+(o.buyer.address||'-');
+      '\n\nNom : '+o.buyer.name+'\nTÃ©lÃ©phone : '+o.buyer.phone+'\nAdresse : '+(o.buyer.address||'-');
     window.open('https://wa.me/25762200010?text='+encodeURIComponent(msg),'_blank');
     CART={};saveCart();renderCart();
   }).catch(function(){alert(t('error_net'));});
